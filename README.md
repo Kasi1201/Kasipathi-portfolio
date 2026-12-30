@@ -48,3 +48,8 @@ This portfolio is designed to help a reviewer move from visual impression to tec
 ## Recommended review path
 
 Start with the landing page, then explore the project sections for AeroVision, DevBridge, DPS Labs, and Ira Kidz. The portfolio is intentionally structured as a narrative across product engineering, AI, and frontend craft.
+
+
+## Interface direction
+
+The UI direction combines responsive product design with glassmorphism surfaces, layered gradients, soft depth, and purposeful motion. 3D-inspired cards, hover elevation, clear visual hierarchy, and state-aware color help users understand the product without overwhelming the workflow. Any motion should remain responsive, keyboard-friendly, readable on small screens, and respectful of reduced-motion preferences.
