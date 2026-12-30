@@ -31,3 +31,20 @@ The project demonstrates frontend craftsmanship, responsive layout, visual story
 ## Note
 
 Some image assets are kept as local portfolio media and may need to be added separately when publishing the full visual version.
+
+
+## Case-study approach
+
+This portfolio is designed to help a reviewer move from visual impression to technical evidence. Each project page is a doorway into a different engineering capability: AI systems, marketplaces, computer vision, commerce, and product design.
+
+## What this repository demonstrates
+
+- Responsive layout and visual hierarchy
+- Project storytelling and information architecture
+- Reusable interaction patterns
+- Animated presentation without sacrificing navigation
+- Translating technical work into recruiter-readable communication
+
+## Recommended review path
+
+Start with the landing page, then explore the project sections for AeroVision, DevBridge, DPS Labs, and Ira Kidz. The portfolio is intentionally structured as a narrative across product engineering, AI, and frontend craft.
