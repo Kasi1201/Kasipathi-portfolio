@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPS Labs 3D Storefront | Case Study</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#030712',
+                        accentIndigo: '#6366f1',
+                        glassBg: 'rgba(31, 41, 55, 0.4)',
+                        glassBorder: 'rgba(99, 102, 241, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <style>
+        body {
+            background-color: #030712;
+            background-image: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #030712 100%);
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-panel:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="text-white font-sans min-h-screen pb-12">
+
+    <!-- Transition Shutter Overlay -->
+    <div id="page-transition-shutter" class="fixed inset-0 w-screen h-screen bg-black z-[100] translate-y-full pointer-events-none flex flex-col items-center justify-center">
+        <div class="text-center space-y-4">
+            <div class="w-16 h-16 border-2 border-t-indigo-400 border-r-indigo-400 border-b-transparent border-l-transparent rounded-full animate-spin mx-auto"></div>
+            <div class="font-outfit font-bold text-white text-xs uppercase tracking-[0.3em]" id="shutter-text">LOADING CATALOGUE FRAME</div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="w-full z-45 px-6 py-4 md:px-12 flex justify-between items-center border-b border-glassBorder bg-gray-950/60 sticky top-0 backdrop-blur-md">
+        <div class="flex items-center space-x-4">
+            <button onclick="navigateToPage('index.html')" class="text-xs uppercase tracking-widest text-indigo-400/80 hover:text-indigo-400 transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-chevron-left"></i> BACK TO HUB
+            </button>
+        </div>
+        <div class="font-outfit font-extrabold text-xl tracking-wider uppercase">DPS LABS<span class="text-indigo-500">.</span></div>
+        
+        <div class="flex items-center space-x-4">
+            <!-- Navigation buttons -->
+            <button onclick="navigateToPage('aerovision.html')" class="text-[10px] uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-glassBorder hover:bg-slate-900 transition-colors">Prev</button>
+            <button onclick="navigateToPage('irakidz.html')" class="text-[10px] uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-indigo-400/30 text-indigo-400 hover:bg-indigo-950/30 transition-colors">Next Project <i class="fa-solid fa-chevron-right ml-1"></i></button>
+
+            <!-- Cart Trigger Icon -->
+            <button onclick="toggleCartDrawer()" class="relative glass-panel p-2.5 rounded-full hover:border-indigo-400 text-indigo-400 transition-colors">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white font-mono text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-slate-950 shadow-glow">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="max-w-7xl mx-auto px-6 md:px-12 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- CASE STUDY DOCUMENTATION (Left Column) -->
+        <div class="lg:col-span-4 space-y-6">
+            <div class="space-y-2">
+                <span class="text-[10px] font-mono tracking-widest text-indigo-400 font-bold bg-indigo-950/40 border border-indigo-900 px-3 py-1 rounded-full uppercase">E-COMMERCE SHOWCASE</span>
+                <h1 class="font-outfit font-bold text-4xl tracking-tight leading-tight">3D Product Storefront</h1>
+            </div>
+
+            <!-- Case Study Sections -->
+            <div class="glass-panel p-6 rounded-2xl space-y-4">
+                <h3 class="font-outfit font-semibold text-white border-b border-glassBorder pb-2 text-sm uppercase tracking-wider">Concept</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Designed as a minimalist, premium Apple-style e-commerce interface. It implements frosted-glass panel components, fluid micro-interactions, responsive category selectors, and a fully functional JavaScript shopping cart with simulated billing checkout actions.
+                </p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl space-y-4">
+                <h3 class="font-outfit font-semibold text-white border-b border-glassBorder pb-2 text-sm uppercase tracking-wider">Core Features</h3>
+                <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
+                    <li>Dynamic catalog filter system for fast products indexing.</li>
+                    <li>Quantized Cart management caching inside browser Local Storage.</li>
+                    <li>Interactive transaction billing form that validates input.</li>
+                    <li>Smooth scroll sequences with high-performance responsive layout anchors.</li>
+                </ul>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="glass-panel p-6 rounded-2xl space-y-3">
+                <h3 class="font-outfit font-semibold text-white border-b border-glassBorder pb-2 text-sm uppercase tracking-wider">Technology Stack</h3>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="bg-indigo-950/30 border border-glassBorder px-2.5 py-1 rounded text-[10px] font-mono text-indigo-300">HTML5 Semantic Nodes</span>
+                    <span class="bg-indigo-950/30 border border-glassBorder px-2.5 py-1 rounded text-[10px] font-mono text-indigo-300">Vanilla CSS Grid / Flex</span>
+                    <span class="bg-indigo-950/30 border border-glassBorder px-2.5 py-1 rounded text-[10px] font-mono text-indigo-300">JavaScript ES6 Modules</span>
+                    <span class="bg-indigo-950/30 border border-glassBorder px-2.5 py-1 rounded text-[10px] font-mono text-indigo-300">Local Storage Caching</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE E-COMMERCE HUB (Right Column) -->
+        <div class="lg:col-span-8 space-y-6">
+            <div class="flex justify-between items-center">
+                <h3 class="font-outfit font-semibold text-lg tracking-wider text-indigo-400">PRODUCT SHOWROOM</h3>
+                <!-- Filter category tabs -->
+                <div class="flex gap-2" id="product-filters">
+                    <button onclick="setProductCategory('All')" class="filter-tab-btn text-[9px] px-3 py-1 rounded-full bg-white text-black border border-white" data-cat="All">All</button>
+                    <button onclick="setProductCategory('Lamps')" class="filter-tab-btn text-[9px] px-3 py-1 rounded-full text-white/60 border border-glassBorder hover:text-white" data-cat="Lamps">Lamps</button>
+                    <button onclick="setProductCategory('Decor')" class="filter-tab-btn text-[9px] px-3 py-1 rounded-full text-white/60 border border-glassBorder hover:text-white" data-cat="Decor">Decor</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="products-grid">
+                <!-- Product 1 -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4 hover:scale-[1.02]" data-category="Lamps">
+                    <div class="w-full h-44 rounded-xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-glassBorder flex items-center justify-center relative overflow-hidden group">
+                        <i class="fa-solid fa-lightbulb text-6xl text-indigo-500/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-outfit font-bold text-base text-white">Glass Prism Lamp</h4>
+                            <span class="text-[9px] text-white/40 tracking-wider font-mono">LAMPS & OPTICS</span>
+                        </div>
+                        <span class="text-sm font-mono font-bold text-indigo-400">$89.00</span>
+                    </div>
+                    <button onclick="addToCart('Glass Prism Lamp', 89)" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl tracking-wider transition-colors flex items-center justify-center gap-2"><i class="fa-solid fa-cart-plus"></i> ADD TO CART</button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4 hover:scale-[1.02]" data-category="Decor">
+                    <div class="w-full h-44 rounded-xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-glassBorder flex items-center justify-center relative overflow-hidden group">
+                        <i class="fa-solid fa-shapes text-6xl text-indigo-500/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-outfit font-bold text-base text-white">Liquid Metal Sculpture</h4>
+                            <span class="text-[9px] text-white/40 tracking-wider font-mono">ART & DECOR</span>
+                        </div>
+                        <span class="text-sm font-mono font-bold text-indigo-400">$125.00</span>
+                    </div>
+                    <button onclick="addToCart('Liquid Metal Sculpture', 125)" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl tracking-wider transition-colors flex items-center justify-center gap-2"><i class="fa-solid fa-cart-plus"></i> ADD TO CART</button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4 hover:scale-[1.02]" data-category="Lamps">
+                    <div class="w-full h-44 rounded-xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-glassBorder flex items-center justify-center relative overflow-hidden group">
+                        <i class="fa-solid fa-sun text-6xl text-indigo-500/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-outfit font-bold text-base text-white">Holographic Orb Lamp</h4>
+                            <span class="text-[9px] text-white/40 tracking-wider font-mono">LAMPS & OPTICS</span>
+                        </div>
+                        <span class="text-sm font-mono font-bold text-indigo-400">$95.00</span>
+                    </div>
+                    <button onclick="addToCart('Holographic Orb Lamp', 95)" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl tracking-wider transition-colors flex items-center justify-center gap-2"><i class="fa-solid fa-cart-plus"></i> ADD TO CART</button>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4 hover:scale-[1.02]" data-category="Decor">
+                    <div class="w-full h-44 rounded-xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-glassBorder flex items-center justify-center relative overflow-hidden group">
+                        <i class="fa-solid fa-cube text-6xl text-indigo-500/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-outfit font-bold text-base text-white">Carbon Desk Organizer</h4>
+                            <span class="text-[9px] text-white/40 tracking-wider font-mono">ART & DECOR</span>
+                        </div>
+                        <span class="text-sm font-mono font-bold text-indigo-400">$64.00</span>
+                    </div>
+                    <button onclick="addToCart('Carbon Desk Organizer', 64)" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl tracking-wider transition-colors flex items-center justify-center gap-2"><i class="fa-solid fa-cart-plus"></i> ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SHOPPING CART SLIDE-OUT DRAWER -->
+    <div id="cart-drawer" class="fixed top-0 right-0 h-screen w-full md:w-96 bg-slate-950/95 border-l border-glassBorder z-50 translate-x-full transition-transform duration-500 flex flex-col justify-between shadow-2xl backdrop-blur-md">
+        <div>
+            <div class="p-6 border-b border-glassBorder flex justify-between items-center bg-gray-950/60">
+                <h3 class="font-outfit font-semibold text-lg text-white"><i class="fa-solid fa-bag-shopping text-indigo-400 mr-2"></i> YOUR CART</h3>
+                <button onclick="toggleCartDrawer()" class="text-slate-400 hover:text-white p-1 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Items Container -->
+            <div id="cart-items" class="p-6 overflow-y-auto max-h-[60vh] space-y-4">
+                <div class="text-center text-slate-500 text-xs italic py-12">Your cart is currently empty...</div>
+            </div>
+        </div>
+
+        <!-- Cart pricing calculation details -->
+        <div class="p-6 border-t border-glassBorder space-y-4 bg-slate-950/80">
+            <div class="flex justify-between text-xs font-mono text-slate-400">
+                <span>SUBTOTAL</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="flex justify-between text-xs font-mono text-slate-400">
+                <span>SHIPPING & TELEMETRY</span>
+                <span class="text-emerald-400">FREE</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold border-t border-dashed border-glassBorder pt-3">
+                <span>TOTAL</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button onclick="openCheckoutModal()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs uppercase tracking-widest rounded-xl transition-all shadow-glow">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL OVERLAY -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 px-6">
+        <div class="glass-panel p-6 md:p-8 rounded-3xl w-full max-w-md bg-slate-950/95 space-y-6 relative border border-indigo-400/20">
+            <div class="flex justify-between items-center border-b border-glassBorder pb-3">
+                <h3 class="font-outfit font-bold text-lg text-white">BILLING TELEMETRY</h3>
+                <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Checkout Form -->
+            <form onsubmit="processPayment(event)" class="space-y-4" id="checkout-form">
+                <div class="space-y-1">
+                    <label class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Full Name</label>
+                    <input type="text" required class="w-full bg-slate-900 border border-glassBorder rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-indigo-400">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Email Address</label>
+                    <input type="email" required class="w-full bg-slate-900 border border-glassBorder rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-indigo-400">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Shipping Destination</label>
+                    <input type="text" required class="w-full bg-slate-900 border border-glassBorder rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-indigo-400" placeholder="Address coords...">
+                </div>
+
+                <div class="pt-3 border-t border-glassBorder">
+                    <div class="flex justify-between font-mono text-xs mb-3 text-slate-400">
+                        <span>PAYMENT TO CHANNELS</span>
+                        <span class="text-indigo-400 font-bold" id="checkout-total-price">$0.00</span>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs uppercase tracking-widest rounded-xl transition-all">PROCESS TRANSACTION</button>
+                </div>
+            </form>
+
+            <!-- Checkout success splash screen -->
+            <div id="checkout-success" class="absolute inset-0 bg-slate-950 rounded-3xl flex flex-col justify-center items-center p-8 space-y-4 text-center hidden">
+                <div class="w-16 h-16 rounded-full bg-emerald-950 border border-emerald-500 flex items-center justify-center text-emerald-400 text-2xl animate-bounce"><i class="fa-solid fa-circle-check"></i></div>
+                <h4 class="font-outfit font-bold text-xl text-white">TRANSACTION LOGGED</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Your order telemetry was processed successfully. Thank you for choosing DPS Labs.
+                </p>
+                <button onclick="closeCheckoutModal()" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-…37176 tokens truncated…eIdx + 0.5;
+        const phi = Math.acos(1 - 2 * k / sphereCount);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * k;
+        const radius = 5.5;
+
+        const bx = radius * Math.sin(phi) * Math.cos(theta);
+        const by = radius * Math.sin(phi) * Math.sin(theta);
+        const bz = radius * Math.cos(phi);
+
+        const offset = spherePoint(0.4);
+        s3.push(bx + offset.x, by + offset.y, bz + offset.z);
+    }
+    states[3] = new Float32Array(s3);
+
+    // State 4: Projects Hub (Constellation scatter)
+    const s4 = [];
+    for (let i = 0; i < particleCount; i++) {
+        const pt = spherePoint(7.5);
+        s4.push(pt.x, pt.y, pt.z);
+    }
+    states[4] = new Float32Array(s4);
+
+    // State 5: DevBridge Pipeline (originally s8)
+    const s5 = [];
+    for (let i = 0; i < particleCount; i++) {
+        const segment = i % 4;
+        s5.push(
+            (Math.random() - 0.5) * 10,
+            -4 + segment * 2.5,
+            (Math.random() - 0.5) * 4
+        );
+    }
+    states[5] = new Float32Array(s5);
+
+    // State 6: Timeline (originally s9)
+    const s6 = [];
+    for (let i = 0; i < particleCount; i++) {
+        s6.push(
+            (Math.random() - 0.5) * 0.4,
+            (i / particleCount - 0.5) * 12,
+            0
+        );
+    }
+    states[6] = new Float32Array(s6);
+
+    // State 7: Certifications Badge Cloud (originally s10)
+    const s7 = [];
+    for (let i = 0; i < particleCount; i++) {
+        s7.push(
+            (Math.random() - 0.5) * 15,
+            (Math.random() - 0.5) * 9,
+            -1
+        );
+    }
+    states[7] = new Float32Array(s7);
+
+    // State 8: Contact Spotlight (originally s11)
+    const s8 = [];
+    for (let i = 0; i < particleCount; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const r = 4 + Math.random() * 2;
+        s8.push(r * Math.cos(theta), r * Math.sin(theta), -2);
+    }
+    states[8] = new Float32Array(s8);
+
+    // State 9: Glass Earth Globe (originally s12)
+    const s9 = [];
+    for (let i = 0; i < particleCount; i++) {
+        const pt = spherePoint(3.5);
+        s9.push(pt.x, pt.y, pt.z);
+    }
+    states[9] = new Float32Array(s9);
+}
+
+// ----------------- MODULE: SKILLS HOVER SPHERES -----------------
+let skillMeshes = [];
+function setupSkillsSpheres() {
+    skillsGroup = new THREE.Group();
+    skillsGroup.scale.set(0, 0, 0); // hidden initially
+    scene.add(skillsGroup);
+
+    // Canvas Text Texture helper
+    function createTextTexture(text) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 256;
+        canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'rgba(0,0,0,0)';
+        ctx.fillRect(0, 0, 256, 64);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 20px Outfit, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 128, 32);
+        return new THREE.CanvasTexture(canvas);
+    }
+
+    const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        roughness: 0.1,
+        metalness: 0.1,
+        transmission: 0.9,
+        ior: 1.5,
+        thickness: 0.3,
+        transparent: true,
+        opacity: 0.75
+    });
+
+    const count = skillNames.length;
+    for (let i = 0; i < count; i++) {
+        const k = i + 0.5;
+        const phi = Math.acos(1 - 2 * k / count);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * k;
+        const radius = 5.5;
+
+        const x = radius * Math.sin(phi) * Math.cos(theta);
+        const y = radius * Math.sin(phi) * Math.sin(theta);
+        const z = radius * Math.cos(phi);
+
+        const group = new THREE.Group();
+        group.position.set(x, y, z);
+        skillsGroup.add(group);
+
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.7, 32, 32), glassMat.clone());
+        mesh.userData = { name: skillNames[i] };
+        group.add(mesh);
+        skillMeshes.push(mesh);
+
+        // Floating label
+        const tex = createTextTexture(skillNames[i]);
+        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+        sprite.scale.set(2.5, 0.6, 1);
+        sprite.position.y = 1.0;
+        group.add(sprite);
+    }
+}
+
+// ----------------- MODULE: GLASS GLOBE EARTH -----------------
+function setupGlassGlobe() {
+    glassGlobeGroup = new THREE.Group();
+    glassGlobeGroup.scale.set(0, 0, 0); // hidden initially
+    scene.add(glassGlobeGroup);
+
+    // Inner wireframe sphere
+    const wire = new THREE.Mesh(
+        new THREE.SphereGeometry(3.5, 20, 20),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.08 })
+    );
+    glassGlobeGroup.add(wire);
+
+    // Communication Arcs
+    for (let i = 0; i < 12; i++) {
+        const p1 = getRandomPointOnGlobe(3.5);
+        const p2 = getRandomPointOnGlobe(3.5);
+        const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+        const dist = p1.distanceTo(p2);
+        mid.normalize().multiplyScalar(3.5 + dist * 0.2);
+
+        const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+        const points = curve.getPoints(20);
+        const line = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints(points),
+            new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.3 })
+        );
+        glassGlobeGroup.add(line);
+    }
+
+    function getRandomPointOnGlobe(r) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos((Math.random() * 2) - 1);
+        return new THREE.Vector3(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
+    }
+}
+
+// ----------------- MODULE: DEVBRIDGE NETWORK -----------------
+function setupDevBridgeNetwork() {
+    devBridgeNetwork = new THREE.Group();
+    devBridgeNetwork.scale.set(0, 0, 0); // hidden
+    scene.add(devBridgeNetwork);
+
+    const points = [];
+    const layers = 4;
+    for (let l = 0; l < layers; l++) {
+        const nodeY = -3 + l * 2;
+        const nodesInLayer = 5;
+        for (let n = 0; n < nodesInLayer; n++) {
+            const angle = (n / nodesInLayer) * Math.PI * 2;
+            const pt = new THREE.Vector3(4 * Math.cos(angle), nodeY, 4 * Math.sin(angle));
+            points.push(pt);
+
+            const nodeMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(0.12, 16, 16),
+                new THREE.MeshBasicMaterial({ color: l === 1 ? 0x10b981 : 0x38bdf8 })
+            );
+            nodeMesh.position.copy(pt);
+            devBridgeNetwork.add(nodeMesh);
+        }
+    }
+
+    points.forEach((p, idx) => {
+        for (let i = 0; i < 3; i++) {
+            const target = points[Math.floor(Math.random() * points.length)];
+            if (p !== target && p.distanceTo(target) < 4) {
+                const geo = new THREE.BufferGeometry().setFromPoints([p, target]);
+                const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.15 }));
+                devBridgeNetwork.add(line);
+            }
+        }
+    });
+}
+
+// Display skill card details in HTML
+function displaySkillDetails(name) {
+    const card = document.getElementById('skill-details-card');
+    if (!card) return;
+
+    const data = skillsData[name];
+    if (!data) return;
+
+    // Split related tech into badges
+    const badgesHtml = data.related.split(', ').map(tech => 
+        `<span class="bg-zinc-900 border border-glassBorder px-2.5 py-0.5 rounded text-[9px] font-mono text-cyan-300">${tech}</span>`
+    ).join(' ');
+
+    card.innerHTML = `
+        <div class="space-y-4">
+            <div class="flex justify-between items-center border-b border-glassBorder pb-2">
+                <h3 class="font-outfit font-bold text-lg text-cyan-400">${name}</h3>
+                <span class="text-[8px] bg-cyan-950 text-cyan-400 px-2 py-0.5 rounded border border-cyan-800 font-mono">VERIFIED</span>
+            </div>
+            
+            <p class="text-xs text-white/80 leading-relaxed">${data.desc}</p>
+            
+            <!-- Dynamic progress slider -->
+            <div class="space-y-1">
+                <div class="flex justify-between text-[9px] font-mono text-white/50">
+                    <span>PROFICIENCY</span>
+                    <span class="text-cyan-400 font-semibold">${data.proficiency}</span>
+                </div>
+                <div class="w-full h-1 bg-zinc-950 rounded-full overflow-hidden border border-glassBorder">
+                    <div class="skill-progress-fill h-full bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Related tags -->
+            <div class="space-y-1">
+                <span class="text-[9px] font-mono text-white/40 block">RELATED STACK</span>
+                <div class="flex flex-wrap gap-1.5">
+                    ${badgesHtml}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-glassBorder text-[9px] font-mono">
+                <div>
+                    <span class="text-white/40 block">CREDENTIAL</span>
+                    <span class="text-white font-medium line-clamp-1">${data.cert}</span>
+                </div>
+                <div>
+                    <span class="text-white/40 block">USAGE CASE</span>
+                    <span class="text-white font-medium line-clamp-1">${data.projects}</span>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Trigger animations
+    gsap.fromTo(card.children[0], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
+    gsap.to(card.querySelector('.skill-progress-fill'), {
+        width: data.proficiency,
+        duration: 1.2,
+        ease: "power2.out"
+    });
+}
+
+// Raycasting and orbital camera adjustments
+// Raycasting and orbital camera adjustments
+function setupCanvasInteractivity(interactiveEl, canvas) {
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    let hoveredMesh = null;
+    let isDragging = false;
+    let previousMousePosition = { x: 0, y: 0 };
+
+    interactiveEl.addEventListener('mousedown', (e) => {
+        if (window.currentPage === 3) {
+            isDragging = true;
+            previousMousePosition = { x: e.clientX, y: e.clientY };
+            window.isSkillsInteracting = true; // disable snapping
+        }
+    });
+
+    interactiveEl.addEventListener('mousemove', (e) => {
+        // Spotlight calculation
+        document.documentElement.style.setProperty('--global-mouse-x', `${e.clientX}px`);
+        document.documentElement.style.setProperty('--global-mouse-y', `${e.clientY}px`);
+
+        if (window.currentPage === 3) {
+            console.log("Skills page mousemove active! isDragging:", isDragging);
+            if (isDragging && skillsGroup) {
+                const deltaMove = {
+                    x: e.clientX - previousMousePosition.x,
+                    y: e.clientY - previousMousePosition.y
+                };
+                // Accumulate target rotations for smooth drag-inertia
+                targetRotationY += deltaMove.x * rotationSpeed;
+                targetRotationX += deltaMove.y * rotationSpeed;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            }
+
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            console.log("Calculated mouse NDC coords:", mouse.x, mouse.y);
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(skillMeshes);
+            console.log("Raycaster intersected meshes count:", intersects.length);
+
+            if (intersects.length > 0) {
+                interactiveEl.style.cursor = 'pointer';
+                const hit = intersects[0].object;
+                if (hoveredMesh !== hit) {
+                    if (hoveredMesh) {
+                        hoveredMesh.scale.set(1, 1, 1);
+                        hoveredMesh.material.color.setHex(0xffffff);
+                    }
+                    hoveredMesh = hit;
+                    gsap.to(hoveredMesh.scale, { x: 1.3, y: 1.3, z: 1.3, duration: 0.3 });
+                    hoveredMesh.material.color.setHex(0x38bdf8);
+                    
+                    const name = hit.userData.name;
+                    displaySkillDetails(name);
+                }
+            } else {
+                interactiveEl.style.cursor = isDragging ? 'grabbing' : (hoveredMesh ? 'pointer' : 'default');
+                if (hoveredMesh && !isDragging) {
+                    gsap.to(hoveredMesh.scale, { x: 1, y: 1, z: 1, duration: 0.3 });
+                    hoveredMesh.material.color.setHex(0xffffff);
+                    hoveredMesh = null;
+                }
+            }
+        }
+    });
+
+    // Touch Support for mobile drag & interaction
+    interactiveEl.addEventListener('touchstart', (e) => {
+        if (window.currentPage === 3 && e.touches.length === 1) {
+            isDragging = true;
+            previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            window.isSkillsInteracting = true; // disable snapping
+        }
+    }, { passive: true });
+
+    interactiveEl.addEventListener('touchmove', (e) => {
+        if (window.currentPage === 3 && isDragging && e.touches.length === 1) {
+            const clientX = e.touches[0].clientX;
+            const clientY = e.touches[0].clientY;
+            
+            const deltaMove = {
+                x: clientX - previousMousePosition.x,
+                y: clientY - previousMousePosition.y
+            };
+            targetRotationY += deltaMove.x * rotationSpeed;
+            targetRotationX += deltaMove.y * rotationSpeed;
+            previousMousePosition = { x: clientX, y: clientY };
+
+            // Raycasting on touchmove
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(skillMeshes);
+            if (intersects.length > 0) {
+                const hit = intersects[0].object;
+                if (hoveredMesh !== hit) {
+                    if (hoveredMesh) {
+                        hoveredMesh.scale.set(1, 1, 1);
+                        hoveredMesh.material.color.setHex(0xffffff);
+                    }
+                    hoveredMesh = hit;
+                    gsap.to(hoveredMesh.scale, { x: 1.3, y: 1.3, z: 1.3, duration: 0.3 });
+                    hoveredMesh.material.color.setHex(0x38bdf8);
+                    displaySkillDetails(hit.userData.name);
+                }
+            }
+        }
+    }, { passive: true });
+
+    interactiveEl.addEventListener('touchend', () => {
+        isDragging = false;
+        window.isSkillsInteracting = false;
+    });
+
+    interactiveEl.addEventListener('click', (e) => {
+        if (window.currentPage === 3) {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(skillMeshes);
+
+            if (intersects.length > 0) {
+                const name = intersects[0].object.userData.name;
+                displaySkillDetails(name);
+            }
+        }
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDragging = false;
+        window.isSkillsInteracting = false;
+    });
+}
+
+// ----------------- GLOBAL PREPARATION TRIGGER -----------------
+function morphToState(pageIdx) {
+    if (!states[pageIdx]) return;
+
+    // Morph Point Cloud positions
+    const posAttr = particleGeometry.attributes.position;
+    const target = states[pageIdx];
+
+    gsap.to(posAttr.array, {
+        endArray: target,
+        duration: 1.5,
+        ease: "power3.inOut",
+        onUpdate: () => {
+            posAttr.needsUpdate = true;
+        }
+    });
+
+    // Page 3: 3D Skills Sphere Matrix disabled (using clean 2D layout)
+    if (pageIdx === 3) {
+        gsap.to(skillsGroup.scale, { x: 0, y: 0, z: 0, duration: 0.8 });
+    } else {
+        gsap.to(skillsGroup.scale, { x: 0, y: 0, z: 0, duration: 0.8 });
+    }
+
+    // Page 5: DevBridge Pipeline network active
+    if (pageIdx === 5) {
+        gsap.to(devBridgeNetwork.scale, { x: 1, y: 1, z: 1, duration: 1.2, ease: "power2.out" });
+    } else {
+        gsap.to(devBridgeNetwork.scale, { x: 0, y: 0, z: 0, duration: 0.8 });
+    }
+
+    // Page 9: Glass Earth Globe active
+    if (pageIdx === 9) {
+        gsap.to(glassGlobeGroup.scale, { x: 1, y: 1, z: 1, duration: 1.5, ease: "power2.out" });
+    } else {
+        gsap.to(glassGlobeGroup.scale, { x: 0, y: 0, z: 0, duration: 0.8 });
+    }
+
+    // Cinematic Camera movement transitions
+    adjustCameraAngles(pageIdx);
+}
+
+function adjustCameraAngles(pageIdx) {
+    let targetCamPos = { x: 0, y: 0, z: 18 };
+
+    if (pageIdx === 1) {
+        targetCamPos = { x: 0, y: 0, z: 18 };
+    } 
+    else if (pageIdx === 2) {
+        targetCamPos = { x: 4, y: 1, z: 15 };
+    } 
+    else if (pageIdx === 3) {
+        targetCamPos = { x: 0, y: 0, z: 18 };
+    } 
+    else if (pageIdx === 5) {
+        targetCamPos = { x: 2, y: -2, z: 12 }; // DevBridge view
+    } 
+    else if (pageIdx === 9) {
+        targetCamPos = { x: -4, y: 1, z: 10 }; // Globe view
+    }
+
+    // Cinematic 3D warp transition: Zoom deep into particles, then settle back
+    gsap.killTweensOf(camera.position);
+    gsap.killTweensOf(window);
+
+    // Step 1: Rapidly zoom camera inward (simulate forward motion through particles)
+    gsap.to(camera.position, {
+        x: (camera.position.x + targetCamPos.x) / 2,
+        y: (camera.position.y + targetCamPos.y) / 2,
+        z: 3.5, // Zoom deep into the particle field
+        duration: 0.6,
+        ease: "power2.in",
+        onComplete: () => {
+            // Step 2: Smoothly settle into the new page's camera position
+            gsap.to(camera.position, {
+                x: targetCamPos.x,
+                y: targetCamPos.y,
+                z: targetCamPos.z,
+                duration: 1.2,
+                ease: "power2.out"
+            });
+        }
+    });
+
+    // Temporarily increase particle rotation speed during warp
+    gsap.to(window, {
+        particleSpeedMultiplier: 12.0, // High-speed warp rotation
+        duration: 0.5,
+        ease: "power2.in",
+        onComplete: () => {
+            gsap.to(window, {
+                particleSpeedMultiplier: 1.0,
+                duration: 1.3,
+                ease: "power2.out"
+            });
+        }
+    });
+}
+
+// Bind WebGL engine to the target container
+document.addEventListener('DOMContentLoaded', () => {
+    // Inject canvas into designated skills container
+    const container = document.getElementById('skills-3d-container');
+    const canvas = document.getElementById('webgl-canvas');
+    if (container && canvas) {
+        // Move WebGL canvas to background, let container capture mouse events
+        canvas.style.position = 'fixed';
+        canvas.style.zIndex = '0';
+    }
+    initGlobalEngine();
+});
