@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripurana Kasipathi | Premium Portfolio Experience</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        outfit: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#000000',
+                        brandWhite: '#FFFFFF',
+                        iceBlue: '#A5F3FC',
+                        accentBlue: '#38BDF8',
+                        glassBg: 'rgba(255, 255, 255, 0.015)',
+                        glassBorder: 'rgba(255, 255, 255, 0.05)',
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.6)',
+                        'glow': '0 0 25px rgba(56, 189, 248, 0.2)',
+                        'glow-lg': '0 0 55px rgba(56, 189, 248, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body class="bg-brandDark text-brandWhite font-sans overflow-hidden selection:bg-iceBlue selection:text-brandDark no-scrollbar">
+
+    <!-- Global Fullscreen WebGL Canvas (Background) -->
+    <canvas id="webgl-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-auto"></canvas>
+
+    <!-- Dynamic Spotlight Layer -->
+    <div id="ambient-spotlight" class="pointer-events-none fixed inset-0 z-1"></div>
+
+    <!-- Transition Shutter Overlay -->
+    <div id="page-transition-shutter" class="fixed inset-0 w-screen h-screen bg-black z-[100] translate-y-full pointer-events-none flex flex-col items-center justify-center">
+        <div class="text-center space-y-4">
+            <div class="w-16 h-16 border-2 border-t-cyan-400 border-r-cyan-400 border-b-transparent border-l-transparent rounded-full animate-spin mx-auto"></div>
+            <div class="font-outfit font-bold text-white text-xs uppercase tracking-[0.3em]" id="shutter-text">INITIALIZING PROJECT CHANNEL</div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-4 md:px-12 flex justify-between items-center backdrop-blur-md border-b border-glassBorder bg-black/40">
+        <div class="flex items-center space-x-2">
+            <span class="font-outfit font-extrabold text-2xl tracking-wider text-brandWhite cursor-pointer" onclick="goToPage(1)">TK<span class="text-accentBlue">.</span></span>
+        </div>
+        <nav class="hidden xl:flex items-center space-x-6 text-[10px] uppercase tracking-widest">
+            <button onclick="goToPage(1)" class="nav-item text-white/50 hover:text-white transition-colors active-nav" data-index="1">Intro</button>
+            <button onclick="goToPage(2)" class="nav-item text-white/50 hover:text-white transition-colors" data-index="2">About</button>
+            <button onclick="goToPage(3)" class="nav-item text-white/50 hover:text-white transition-colors" data-index="3">Skills</button>
+            <button onclick="goToPage(4)" class="nav-item text-white/50 hover:text-white transition-colors" data-index="4">Projects</button>
+            <button onclick="goToPage(5)" class="nav-item text-white/50 hover:text-white transition-colors" data-index="5">DevBridge</button>
+            <button onclick="goToPage(6)" class="nav-item text-white/50 hover:text-white transition-colors" data-index="6">Timeline</button>
+            <button onclick="goToPage(7)" class="nav-item text-white/50 hover:text-white transition-colors" data-index="7">Certs</button>
+            <button onclick="goToPage(8)" class="nav-item text-white/50 hover:text-white transition-colors" data-index="8">Contact</button>
+            <button onclick="goToPage(9)" class="nav-item text-white/50 hover:text-white transition-colors" data-index="9">Vision</button>
+        </nav>
+        <div class="flex items-center gap-3">
+            <a href="https://wa.me/919390673193" target="_blank" class="glass-panel px-4 py-2 rounded-full text-xs font-semibold tracking-wider hover:bg-brandWhite hover:text-brandDark hover:border-brandWhite transition-all duration-300 flex items-center gap-2">
+                <i class="fab fa-whatsapp text-emerald-400 animate-pulse"></i> CONTACT
+            </a>
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="xl:hidden w-10 h-10 rounded-full glass-panel border border-glassBorder flex items-center justify-center text-white text-lg hover:border-cyan-400 transition-colors pointer-events-auto">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div id="mobile-menu-drawer" class="fixed inset-0 w-full h-full bg-black/95 backdrop-blur-2xl z-40 translate-x-full transition-transform duration-500 ease-out flex flex-col justify-center items-center space-y-6 xl:hidden">
+        <button onclick="toggleMobileMenu(); goToPage(1)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="1">Intro</button>
+        <button onclick="toggleMobileMenu(); goToPage(2)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="2">About</button>
+        <button onclick="toggleMobileMenu(); goToPage(3)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="3">Skills</button>
+        <button onclick="toggleMobileMenu(); goToPage(4)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="4">Projects</button>
+        <button onclick="toggleMobileMenu(); goToPage(5)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="5">DevBridge</button>
+        <button onclick="toggleMobileMenu(); goToPage(6)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="6">Timeline</button>
+        <button onclick="toggleMobileMenu(); goToPage(7)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="7">Certs</button>
+        <button onclick="toggleMobileMenu(); goToPage(8)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="8">Contact</button>
+        <button onclick="toggleMobileMenu(); goToPage(9)" class="mobile-nav-item text-lg font-outfit uppercase tracking-widest text-white/50 hover:text-white transition-colors" data-index="9">Vision</button>
+    </div>
+
+    <!-- Sidebar Indicator Dots -->
+    <div class="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col space-y-3">
+        <button onclick="goToPage(1)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300 active-dot" data-index="1" title="Intro"></button>
+        <button onclick="goToPage(2)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300" data-index="2" title="About Me"></button>
+        <button onclick="goToPage(3)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300" data-index="3" title="Skills Matrix"></button>
+        <button onclick="goToPage(4)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300" data-index="4" title="Projects Hub"></button>
+        <button onclick="goToPage(5)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300" data-index="5" title="DevBridge Startup Visualization"></button>
+        <button onclick="goToPage(6)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300" data-index="6" title="Achievements Timeline"></button>
+        <button onclick="goToPage(7)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300" data-index="7" title="Certifications Grid"></button>
+        <button onclick="goToPage(8)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300" data-index="8" title="Contact Panel"></button>
+        <button onclick="goToPage(9)" class="dot-indicator w-2 h-2 rounded-full border border-white/20 bg-transparent transition-all duration-300" data-index="9" title="Final Vision"></button>
+    </div>
+
+    <!-- Scroll Progress Indicator Bar -->
+    <div class="fixed top-0 left-0 h-0.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 z-50 transition-all duration-100" id="scroll-bar" style="width: 0%;"></div>
+
+    <!-- MAIN INTERACTIVE WRAPPER -->
+    <div id="viewport" class="fixed inset-0 w-full h-full z-10 overflow-hidden">
+
+        <!-- ================= PAGE 1: HERO (FLOATING GLASS LETTERS) ================= -->
+        <section id="section-1" class="section-panel active-section flex flex-col justify-center items-center px-6 md:px-12 text-center">
+            <div class="relative w-full max-w-5xl mx-auto flex flex-col justify-center items-center min-h-[50vh] z-10 pointer-events-none">
+                <div class="mb-4 text-[10px] tracking-[0.4em] text-accentBlue font-outfit uppercase font-semibold opacity-80">
+                    COGNITIVE INFRASTRUCTURE & ARCHITECTURE
+                </div>
+                <h1 class="font-outfit font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tighter leading-[0.95] select-none pb-4 flex flex-col items-center uppercase">
+                    <span class="text-white">TRIPURANA</span>
+                    <span class="skills-title--accent">KASIPATHI</span>
+                </h1>
+                <div class="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-2 sm:gap-4 text-white/80 text-xs sm:text-sm md:text-base font-outfit mt-4 tracking-[0.2em] max-w-2xl mx-auto uppercase pointer-events-auto">
+                    <span>Student</span>
+                    <span class="hidden sm:inline text-accentBlue/50">•</span>
+                    <span>AI Engineer</span>
+                    <span class="hidden sm:inline text-accentBlue/50">•</span>
+                    <span>Data Analyst</span>
+                    <span class="hidden sm:inline text-accentBlue/50">•</span>
+                    <span>Product Builder</span>
+                    <span class="hidden sm:inline text-accentBlue/50">•</span>
+                    <span>Founder of DevBridge</span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-3 mt-8 max-w-2xl text-center pointer-events-auto">
+                    <span class="glass-panel px-4 py-1.5 rounded-full text-xs font-medium tracking-wide text-brandWhite flex items-center gap-2"><i class="fa-solid fa-bolt text-accentBlue"></i> Next-Gen AI Pipelines</span>
+                    <span class="glass-panel px-4 py-1.5 rounded-full text-xs font-medium tracking-wide text-brandWhite flex items-center gap-2"><i class="fa-solid fa-cube text-indigo-400"></i> Interactive 3D Environments</span>
+                    <span class="glass-panel px-4 py-1.5 rounded-full text-xs font-medium tracking-wide text-brandWhite flex items-center gap-2"><i class="fa-solid fa-rocket text-emerald-400"></i> Scalable Startups</span>
+                </div>
+                
+                <button onclick="goToPage(2)" class="group mt-16 px-8 py-4 bg-brandWhite text-brandDark font-outfit font-semibold text-xs uppercase tracking-widest rounded-full hover:bg-transparent hover:text-brandWhite hover:shadow-glow-lg border border-brandWhite transition-all duration-500 overflow-hidden relative pointer-events-auto">
+                    <span class="relative z-10 flex items-center gap-3">
+                        START LAUNCH EXPERIENCE <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: ABOUT ME (HUMAN + AI SILHOUETTE) ================= -->
+        <section id="section-2" class="section-panel flex items-center px-6 md:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 w-full max-w-7xl mx-auto max-h-[75vh] md:max-h-[85vh] overflow-y-auto py-8 lg:items-center pr-2">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="text-[10px] font-semibold tracking-[0.3em] text-accentBlue uppercase font-outfit">01 / BRAND IDENTITY</div>
+                    <h2 class="font-outfit font-bold text-4xl md:text-6xl text-white tracking-tight leading-tight">HUMAN COGNITION.<br><span class="skills-title--accent">AI ARCHITECTURE.</span></h2>
+                    
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl border border-glassBorder shadow-glass space-y-4">
+                        <p class="text-brandWhite/80 leading-relaxed text-sm md:text-base">
+                            I construct high-fidelity software channels that synthesize analytical intelligence with structural efficiency. By combining cognitive neural structures and scalable code frameworks, I build solutions designed to impact professional digital pipelines.
+                        </p>
+                        <p class="text-brandWhite/60 leading-relaxed text-sm md:text-base">
+                            As the founder of <span class="text-white font-medium">DevBridge</span>, I architect systems that match talented builders with modern technological projects, turning conceptual ideas into verified deployment channels.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-6 pb-6">
+                        <div>
+                            <h4 class="text-xs text-white/40 uppercase tracking-widest font-mono">Vision Principle</h4>
+                            <p class="text-sm font-semibold text-white mt-1">Scale engineering workflows through automated data engines.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-5 relative flex justify-center items-center h-[380px] md:h-[500px]">
+                    <div class="tilt-card relative z-10 w-full max-w-md h-[450px] bg-white/5 rounded-3xl p-4 border border-glassBorder shadow-glass overflow-hidden flex flex-col justify-between items-center transition-all duration-300 group">
+                        <!-- Dynamic Glow -->
+                        <div class="absolute -inset-10 bg-gradient-to-tr from-cyan-500/20 via-indigo-500/10 to-transparent blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+                        
+                        <!-- Floating Particles -->
+                        <div class="absolute inset-0 pointer-events-none overflow-hidden z-1">
+                            <div class="absolute w-1.5 h-1.5 bg-cyan-400 rounded-full opacity-60 blur-[0.5px] top-1/4 left-1/4 animate-float-1"></div>
+                            <div class="absolute w-2 h-2 bg-indigo-400 rounded-full opacity-40 blur-[1px] top-2/3 left-1/3 animate-float-2"></div>
+                            <div class="absolute w-1 h-1 bg-white rounded-full opacity-80 top-1/3 left-2/3 animate-float-3"></div>
+                            <div class="absolute w-2.5 h-2.5 bg-cyan-300 rounded-full opacity-30 blur-[1px] top-1/2 left-3/4 animate-float-4"></div>
+                            <div class="absolute w-1.5 h-1.5 bg-indigo-300 rounded-full opacity-50 top-3/4 left-3/4 animate-float-5"></div>
+                        </div>
+
+                        <!-- Image with Glass Frame -->
+                        <div class="relative z-10 w-full h-[360px] rounded-2xl overflow-hidden border border-glassBorder/60 shadow-inner flex items-center justify-center bg-black/30 group-hover:border-cyan-400/30 transition-colors duration-500">
+                            <img src="about_ai.png" alt="AI Agent Visual" class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 z-20"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: SKILLS MATRIX ================= -->
+        <section id="section-3" class="section-panel flex flex-col justify-center px-6 md:px-24">
+            <div class="w-full max-w-7xl mx-auto max-h-[75vh] md:max-h-[85vh] overflow-y-auto py-8 space-y-8 pr-2">
+                <div class="text-center space-y-2">
+                    <div class="text-[10px] font-semibold tracking-[0.3em] text-accentBlue uppercase font-outfit">02 / CAPABILITIES</div>
+                    <h2 class="font-outfit font-bold text-4xl md:text-5xl text-white tracking-tight leading-tight">
+                        Skills & <span class="skills-title--accent">Expertise</span>
+                    </h2>
+                    <p class="text-white/50 text-xs md:text-sm max-w-xl mx-auto">A command center of capabilities across AI, web, data, and 3D.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- AI & Machine Learning -->
+                    <div class="glass-panel p-6 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-cyan-400/50 relative overflow-hidden" style="--cat-color: #4FC3F7;">
+                        <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#4FC3F7] opacity-40"></div>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl text-[#4FC3F7]">⬡</span>
+                                <span class="text-xs font-bold font-outfit uppercase tracking-wider text-white/80">AI & Machine Learning</span>
+                            </div>
+                            <div class="h-[1px] bg-[#4FC3F7]/20 w-full rounded"></div>…9703 tokens truncated…and Filter bar -->
+                    <div class="flex flex-col md:flex-row gap-4 justify-between items-center max-w-5xl mx-auto pt-2 w-full">
+                        <div class="relative w-full md:w-72">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-white/40"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
+                            <input type="text" id="cert-search" oninput="filterCertifications()" placeholder="Search certs..." class="w-full bg-zinc-950/60 border border-glassBorder rounded-full pl-9 pr-4 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400 transition-colors">
+                        </div>
+                        <div class="flex flex-wrap gap-2 justify-center" id="cert-filters">
+                            <button onclick="setCertFilter('all')" class="cert-filter-btn px-3.5 py-1 rounded-full text-[10px] border border-brandWhite bg-brandWhite text-brandDark" data-filter="all">All</button>
+                            <button onclick="setCertFilter('hplife')" class="cert-filter-btn px-3.5 py-1 rounded-full text-[10px] border border-glassBorder text-white/70 hover:text-white" data-filter="hplife">HP LIFE</button>
+                            <button onclick="setCertFilter('skillindia')" class="cert-filter-btn px-3.5 py-1 rounded-full text-[10px] border border-glassBorder text-white/70 hover:text-white" data-filter="skillindia">Skill India</button>
+                            <button onclick="setCertFilter('infosys')" class="cert-filter-btn px-3.5 py-1 rounded-full text-[10px] border border-glassBorder text-white/70 hover:text-white" data-filter="infosys">Infosys</button>
+                            <button onclick="setCertFilter('simulations')" class="cert-filter-btn px-3.5 py-1 rounded-full text-[10px] border border-glassBorder text-white/70 hover:text-white" data-filter="simulations">Sims & Hacks</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scrollable grid container -->
+                <div class="flex-grow overflow-y-auto pr-2" id="certs-scroll-container">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-12" id="certs-container">
+                        
+                        <!-- 1. Data Science & Analytics – HP LIFE -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-cyan-500/40 transition-all duration-300 h-[160px]" data-category="hplife">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-cyan-400 text-[9px] font-mono font-bold">
+                                    <span>HP LIFE</span>
+                                    <i class="fa-solid fa-chart-pie text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">Data Science & Analytics</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">Explored core predictive data methods, profiling distributions, and analytics strategies.</p>
+                            </div>
+                            <span class="text-[8px] bg-cyan-950/80 text-cyan-400 px-2 py-0.5 rounded border border-cyan-800/60 font-mono w-max">VERIFIED CERTIFICATE</span>
+                        </div>
+
+                        <!-- 2. AI for Beginners – HP LIFE -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-cyan-500/40 transition-all duration-300 h-[160px]" data-category="hplife">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-cyan-400 text-[9px] font-mono font-bold">
+                                    <span>HP LIFE</span>
+                                    <i class="fa-solid fa-robot text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">AI for Beginners</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">Basic architecture of cognitive machine layers, prompt structures, and automation logic.</p>
+                            </div>
+                            <span class="text-[8px] bg-cyan-950/80 text-cyan-400 px-2 py-0.5 rounded border border-cyan-800/60 font-mono w-max">VERIFIED CERTIFICATE</span>
+                        </div>
+
+                        <!-- 3. Python Programming – Skill India -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-indigo-500/40 transition-all duration-300 h-[160px]" data-category="skillindia">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-indigo-400 text-[9px] font-mono font-bold">
+                                    <span>SKILL INDIA</span>
+                                    <i class="fa-brands fa-python text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">Python Programming</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">In-depth constructs, logic flows, OOP, file processing, and compiler properties.</p>
+                            </div>
+                            <span class="text-[8px] bg-indigo-950/80 text-indigo-400 px-2 py-0.5 rounded border border-indigo-800/60 font-mono w-max">SKILL OVERVIEW PASSED</span>
+                        </div>
+
+                        <!-- 4. Python for Data Science – Skill India -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-indigo-500/40 transition-all duration-300 h-[160px]" data-category="skillindia">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-indigo-400 text-[9px] font-mono font-bold">
+                                    <span>SKILL INDIA</span>
+                                    <i class="fa-solid fa-database text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">Python for Data Science</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">Data cleaning pipelines using Pandas, scientific processing, arrays, and visualizations.</p>
+                            </div>
+                            <span class="text-[8px] bg-indigo-950/80 text-indigo-400 px-2 py-0.5 rounded border border-indigo-800/60 font-mono w-max">SKILL OVERVIEW PASSED</span>
+                        </div>
+
+                        <!-- 5. AngularJS – Infosys Springboard -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-emerald-500/40 transition-all duration-300 h-[160px]" data-category="infosys">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-emerald-400 text-[9px] font-mono font-bold">
+                                    <span>INFOSYS SPRINGBOARD</span>
+                                    <i class="fa-brands fa-angular text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">AngularJS</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">MVC design constructs, components, routing architectures, and data-binding mechanics.</p>
+                            </div>
+                            <span class="text-[8px] bg-emerald-950/80 text-emerald-400 px-2 py-0.5 rounded border border-emerald-800/60 font-mono w-max">VERIFIED DEV CREDENTIAL</span>
+                        </div>
+
+                        <!-- 6. Tata GenAI Powered Data Analytics Job Simulation -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-purple-500/40 transition-all duration-300 h-[160px]" data-category="simulations">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-purple-400 text-[9px] font-mono font-bold">
+                                    <span>TATA SIMULATION</span>
+                                    <i class="fa-solid fa-laptop-code text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">Tata GenAI Powered Data Analytics Job Simulation</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">Completed exploratory analysis scenarios leveraging GenAI templates for rapid analytics script deployment.</p>
+                            </div>
+                            <span class="text-[8px] bg-purple-950/80 text-purple-400 px-2 py-0.5 rounded border border-purple-800/60 font-mono w-max">JOB SIMULATION</span>
+                        </div>
+
+                        <!-- 7. Deloitte Data Analytics Job Simulation -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-purple-500/40 transition-all duration-300 h-[160px]" data-category="simulations">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-purple-400 text-[9px] font-mono font-bold">
+                                    <span>DELOITTE SIMULATION</span>
+                                    <i class="fa-solid fa-shield-virus text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">Deloitte Data Analytics Job Simulation</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">Executed forensic analytics scenarios, database corruption tracking, and corporate compliance reviews.</p>
+                            </div>
+                            <span class="text-[8px] bg-purple-950/80 text-purple-400 px-2 py-0.5 rounded border border-purple-800/60 font-mono w-max">JOB SIMULATION</span>
+                        </div>
+
+                        <!-- 8. AWS Solutions Architecture Job Simulation -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-purple-500/40 transition-all duration-300 h-[160px]" data-category="simulations">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-purple-400 text-[9px] font-mono font-bold">
+                                    <span>AWS SIMULATION</span>
+                                    <i class="fa-solid fa-cloud text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">AWS Solutions Architecture Job Simulation</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">Configured VPC subnets, database replicas, and auto-scaling rules to maintain cloud systems integrity.</p>
+                            </div>
+                            <span class="text-[8px] bg-purple-950/80 text-purple-400 px-2 py-0.5 rounded border border-purple-800/60 font-mono w-max">JOB SIMULATION</span>
+                        </div>
+
+                        <!-- 9. Bharatiya Antariksh Hackathon – ISRO -->
+                        <div class="glass-panel p-5 rounded-2xl border border-glassBorder flex flex-col justify-between hover:shadow-glow hover:border-orange-500/40 transition-all duration-300 h-[160px]" data-category="simulations">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-start text-orange-400 text-[9px] font-mono font-bold">
+                                    <span>ISRO HACKATHON</span>
+                                    <i class="fa-solid fa-user-astronaut text-xs"></i>
+                                </div>
+                                <h4 class="font-outfit font-semibold text-sm text-white">Bharatiya Antariksh Hackathon – ISRO</h4>
+                                <p class="text-[10px] text-white/50 leading-relaxed line-clamp-2">National finalist level. Architected automated space-telemetry data processing pipeline strategies.</p>
+                            </div>
+                            <span class="text-[8px] bg-orange-950/80 text-orange-400 px-2 py-0.5 rounded border border-orange-850/60 font-mono w-max">NATIONAL FINALIST</span>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 8: CONTACT PANEL ================= -->
+        <section id="section-8" class="section-panel flex items-center px-6 md:px-24">
+            <div class="w-full max-w-7xl mx-auto space-y-6 max-h-[75vh] md:max-h-[85vh] overflow-y-auto py-8 pr-2">
+                <div class="text-center space-y-1">
+                    <div class="text-[10px] font-semibold tracking-[0.3em] text-accentBlue uppercase font-outfit">07 / COMMUNICATIONS GATE</div>
+                    <h2 class="font-outfit font-bold text-4xl md:text-5xl text-white tracking-tight">CONTACT <span class="skills-title--accent">CHANNEL</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <!-- Email -->
+                    <a href="mailto:kasipathitripurana@gmail.com" class="glass-panel p-6 rounded-2xl border border-glassBorder hover:border-cyan-400 hover:shadow-glow transition-all duration-300 block text-center space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-cyan-950 flex items-center justify-center text-cyan-400 mx-auto text-xl"><i class="fa-regular fa-envelope"></i></div>
+                        <h4 class="font-outfit font-semibold text-lg text-white">Email Connection</h4>
+                        <span class="text-xs text-white/50 block font-mono">kasipathitripurana@gmail.com</span>
+                    </a>
+
+                    <!-- Phone / WhatsApp -->
+                    <a href="https://wa.me/919390673193" target="_blank" class="glass-panel p-6 rounded-2xl border border-glassBorder hover:border-emerald-400 hover:shadow-glow transition-all duration-300 block text-center space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-emerald-950 flex items-center justify-center text-emerald-400 mx-auto text-xl"><i class="fab fa-whatsapp"></i></div>
+                        <h4 class="font-outfit font-semibold text-lg text-white">Direct WhatsApp</h4>
+                        <span class="text-xs text-white/50 block font-mono">+91 9390673193</span>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/sonuongram" target="_blank" class="glass-panel p-6 rounded-2xl border border-glassBorder hover:border-purple-400 hover:shadow-glow transition-all duration-300 block text-center space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-purple-950 flex items-center justify-center text-purple-400 mx-auto text-xl"><i class="fab fa-instagram"></i></div>
+                        <h4 class="font-outfit font-semibold text-lg text-white">Instagram Node</h4>
+                        <span class="text-xs text-white/50 block font-mono">@sonuongram</span>
+                    </a>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl border border-glassBorder max-w-md mx-auto text-center space-y-2">
+                    <span class="text-[9px] uppercase tracking-widest text-white/40 block font-mono">LOCATION CO-ORDINATES</span>
+                    <h4 class="font-outfit font-semibold text-white"><i class="fa-solid fa-map-pin text-rose-500 animate-bounce"></i> Visakhapatnam, Andhra Pradesh, India</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 9: FINAL VISION ================= -->
+        <section id="section-9" class="section-panel flex flex-col justify-center items-center px-6 md:px-12 text-center">
+            <div class="relative w-full max-w-4xl mx-auto flex flex-col justify-center items-center min-h-[50vh] z-10 space-y-6">
+                <div class="text-[10px] font-semibold tracking-[0.3em] text-accentBlue uppercase font-outfit">08 / THE FUTURE STATE</div>
+                <h2 class="font-outfit font-bold text-4xl md:text-6xl text-white tracking-tight leading-tight uppercase">THE ROAD <span class="skills-title--accent">AHEAD</span></h2>
+                
+                <div class="glass-panel p-6 md:p-8 rounded-2xl border border-glassBorder shadow-glass max-w-2xl space-y-4">
+                    <blockquote class="italic text-brandWhite/90 text-sm md:text-base border-l-2 border-accentBlue pl-4 py-1 text-left">
+                        "Not just coding rankings. We rank real-world builders."
+                    </blockquote>
+                    <p class="text-white/60 text-xs md:text-sm leading-relaxed text-left">
+                        My vision for DevBridge is to construct a decentralized builder engine where student developer capabilities are verified in real-world deployment channels, helping scale early-stage projects into enterprise assets.
+                    </p>
+                </div>
+
+                <footer class="pt-8 text-[9px] text-white/30 tracking-widest font-mono uppercase">
+                    &copy; 2026 Tripurana Kasipathi. Powered by DevBridge Systems.
+                </footer>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- DUMMY SCROLLER TO CAPTURE SCROLL EVENTS & DRIVE PROGRESS TIMELINE -->
+    <div id="dummy-scrollbar" class="w-px h-[900vh] pointer-events-none absolute top-0 left-0 z-0"></div>
+
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <!-- Lenis Smooth Scrolling -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls for Three.js -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="three-portfolio.js?v=3"></script>
+    <script src="script.js?v=3"></script>
+</body>
+</html>
