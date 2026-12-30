@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRA KiDZ Business Growth Case Study</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#020617',
+                        accentEmerald: '#10b981',
+                        glassBg: 'rgba(15, 23, 42, 0.4)',
+                        glassBorder: 'rgba(16, 185, 129, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <style>
+        body {
+            background-color: #020617;
+            background-image: radial-gradient(circle at 50% 50%, #064e3b 0%, #020617 100%);
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(16, 185, 129, 0.08);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.3);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="text-white font-sans min-h-screen pb-12">
+
+    <!-- Transition Shutter Overlay -->
+    <div id="page-transition-shutter" class="fixed inset-0 w-screen h-screen bg-black z-[100] translate-y-full pointer-events-none flex flex-col items-center justify-center">
+        <div class="text-center space-y-4">
+            <div class="w-16 h-16 border-2 border-t-emerald-400 border-r-emerald-400 border-b-transparent border-l-transparent rounded-full animate-spin mx-auto"></div>
+            <div class="font-outfit font-bold text-white text-xs uppercase tracking-[0.3em]" id="shutter-text">LOADING EXECUTIVE REPORT</div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="w-full z-50 px-6 py-4 md:px-12 flex justify-between items-center border-b border-glassBorder bg-emerald-950/30 sticky top-0 backdrop-blur-md">
+        <div class="flex items-center space-x-4">
+            <button onclick="navigateToPage('index.html')" class="text-xs uppercase tracking-widest text-emerald-400/80 hover:text-emerald-400 transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-chevron-left"></i> BACK TO HUB
+            </button>
+        </div>
+        <div class="font-outfit font-extrabold text-xl tracking-wider uppercase">IRA KiDZ<span class="text-emerald-500">.</span></div>
+        <div class="flex items-center space-x-3">
+            <button onclick="navigateToPage('dpslabs.html')" class="text-[10px] uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-glassBorder hover:bg-slate-900 transition-colors">Prev</button>
+            <button onclick="navigateToPage('aerovision.html')" class="text-[10px] uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-emerald-400/30 text-emerald-400 hover:bg-emerald-950/30 transition-colors">Next Project <i class="fa-solid fa-chevron-right ml-1"></i></button>
+        </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="max-w-7xl mx-auto px-6 md:px-12 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- CASE STUDY DOCUMENTATION (Left Column) -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2">
+                <span class="text-[10px] font-mono tracking-widest text-emerald-400 font-bold bg-emerald-950/40 border border-emerald-900 px-3 py-1 rounded-full uppercase">TECHNOLOGY CONSULTING</span>
+                <h1 class="font-outfit font-bold text-4xl tracking-tight leading-tight">School Growth Strategy</h1>
+            </div>
+
+            <!-- Case Study Sections -->
+            <div class="glass-panel p-6 rounded-2xl space-y-4">
+                <h3 class="font-outfit font-semibold text-white border-b border-glassBorder pb-2 text-sm uppercase tracking-wider">Project Overview</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    IRA KiDZ is a pre-school brand that required a complete transformation of its digital enrollment funnel. By integrating branding systems, tech consulting, and localized marketing pipelines, I helped construct a scalable acquisition engine that increased enrollment conversions and lowered operational cost-per-lead.
+                </p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl space-y-4">
+                <h3 class="font-outfit font-semibold text-white border-b border-glassBorder pb-2 text-sm uppercase tracking-wider">Methodology & Execution</h3>
+                <div class="space-y-3 text-xs text-slate-300">
+                    <div>
+                        <span class="text-emerald-400 font-bold font-mono">01. Web Development & Branding:</span>
+                        <p class="mt-0.5">Built a high-performance landing experience optimization with rich typography and verified parent testimonials.</p>
+                    </div>
+                    <div>
+                        <span class="text-emerald-400 font-bold font-mono">02. Funnel Optimization:</span>
+                        <p class="mt-0.5">Implemented WhatsApp lead capture automation to schedule school tours instantly without manual delays.</p>
+                    </div>
+                    <div>
+                        <span class="text-emerald-400 font-bold font-mono">03. Ad Strategy & Local Targeting:</span>
+                        <p class="mt-0.5">Configured Meta local geographic targeting to reach families within a tight 5km radius of the campus.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="glass-panel p-6 rounded-2xl space-y-3">
+                <h3 class="font-outfit font-semibold text-white border-b border-glassBorder pb-2 text-sm uppercase tracking-wider">Capabilities Utilized</h3>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="bg-emerald-950/30 border border-glassBorder px-2.5 py-1 rounded text-[10px] font-mono text-emerald-300">Technology Consulting</span>
+                    <span class="bg-emerald-950/30 border border-glassBorder px-2.5 py-1 rounded text-[10px] font-mono text-emerald-300">Marketing Funnels</span>
+                    <span class="bg-emerald-950/30 border border-glassBorder px-2.5 py-1 rounded text-[10px] font-mono text-emerald-300">Branding & UX Design</span>
+                    <span class="bg-emerald-950/30 border border-glassBorder px-2.5 py-1 rounded text-[10px] font-mono text-emerald-300">Local SEO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE CALCULATOR & CHARTS (Right Column) -->
+        <div class="lg:col-span-7 space-y-6">
+            <!-- ROI Growth Calculator -->
+            <div class="glass-panel p-6 rounded-3xl space-y-5 bg-slate-950/80 shadow-glow relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 to-green-600"></div>
+
+                <div class="border-b border-glassBorder pb-2">
+                    <h3 class="font-outfit font-semibold text-sm uppercase tracking-widest text-emerald-400">ENROLLMENT ROI ENGINE</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Slider 1: Ad Spend -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-mono text-slate-300">
+                            <span>MONTHLY ADVERTISING SPEND</span>
+                            <span class="text-emerald-400 font-bold" id="spend-label">$500</span>
+                        </div>
+                        <input type="range" id="spend-slider" min="100" max="2500" step="50" value="500" oninput="calculateROI()" class="w-full h-1.5 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-emerald-500 border border-glassBorder">
+                    </div>
+
+                    <!-- Slider 2: Conversion Rate -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-mono text-slate-300">
+                            <span>FUNNEL CONVERSION RATE</span>
+                            <span class="text-emerald-400 font-bold" id="conv-label">2.5%</span>
+                        </div>
+                        <input type="range" id="conv-slider" min="0.5" max="10" step="0.5" value="2.5" oninput="calculateROI()" class="w-full h-1.5 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-emerald-500 border border-glassBorder">
+                    </div>
+                </div>
+
+                <!-- Calculated Output metrics -->
+                <div class="grid grid-cols-3 gap-4 pt-3 border-t border-glassBorder text-center">
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-glassBorder">
+                        <span class="text-[8px] font-mono text-slate-400 block uppercase">Estimated Leads</span>
+                        <span class="text-lg font-outfit font-bold text-white mt-1 block" id="out-leads">250</span>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-glassBorder font-semibold">
+                        <span class="text-[8px] font-mono text-slate-400 block uppercase">New Enrollments</span>
+                        <span class="text-lg font-outfit font-bold text-emerald-400 mt-1 block" id="out-students">6</span>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-glassBorder">
+                        <span class="text-[8px] font-mono text-slate-400 block uppercase">Monthly ROI</span>
+                        <span class="text-lg font-outfit font-bold text-white mt-1 block" id="out-revenue">$4,800</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketing Growth Funnel Visualization -->
+            <div class="glass-panel p-6 rounded-3xl space-y-4 bg-slate-950/80">
+                <div class="border-b border-glassBorder pb-2">
+                    <h3 class="font-outfit font-semibold text-sm uppercase tracking-widest text-emerald-400">CONVERSION FUNNEL EFFICIENCY</h3>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <!-- Funnel Stage 1 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>1. BRAND AWARENESS (IMPRESSIONS)</span>
+                            <span class="text-white">100% (50,000 parents)</span>
+                        </div>
+                        <div class="w-full h-6 bg-slate-900 rounded border border-glassBorder overflow-hidden relative flex items-center justify-center">
+                            <div class="absolute inset-y-0 left-0 bg-emerald-500/20 w-full" id="bar-stage-1"></div>
+                            <span class="text-[9px] font-semibold text-emerald-300 relative">Meta Geo-Campaigns</span>
+                        </div>
+                    </div>
+
+                    <!-- Funnel Stage 2 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>2. INTEREST & VISITS (LANDING PAGE)</span>
+                            <span class="text-white" id="stat-stage-2">8.0% (4,000 clicks)</span>
+                        </div>
+                        <div class="w-full h-6 bg-slate-900 rounded border border-glassBorder overflow-hidden relative flex items-center justify-center">
+                            <div class="absolute inset-y-0 left-0 bg-emerald-500/25" style="width: 80%;" id="bar-stage-2"></div>
+                            <span class="text-[9px] font-semibold text-emerald-300 relative">Web UX Optimizations</span>
+                        </div>
+                    </div>
+
+                    <!-- Funnel Stage 3 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>3. INQUIRIES & LEAD CAPTURE</span>
+                            <span class="text-white" id="stat-stage-3">2.5% (125 inquiries)</span>
+                        </div>
+                        <div class="w-full h-6 bg-slate-900 rounded border border-glassBorder overflow-hidden relative flex items-center justify-center">
+                            <div class="absolute inset-y-0 left-0 bg-emerald-500/35" style="width: 45%;" id="bar-stage-3"></div>
+                            <span class="text-[9px] font-semibold text-emerald-300 relative">Automated WhatsApp Conversational Triggers</span>
+                        </div>
+                    </div>
+
+                    <!-- Funnel Stage 4 -->
+                    <div class="flex justify-between items-center p-3 bg-emerald-950/20 border border-emerald-500/30 rounded-xl mt-4">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-graduation-cap text-emerald-400 text-lg"></i>
+                            <div>
+                                <h4 class="text-xs font-semibold text-white">REVENUE CONVERSION RATIO</h4>
+                                <p class="text-[9px] text-slate-400 mt-0.5">Average Customer Lifetime Value: $800 / year</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-mono font-bold text-emerald-400" id="total-val-badge">ROI Index: 9.6x</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JS dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+        // Transition Handler
+        function navigateToPage(url) {
+            const shutter = document.getElementById('page-transition-shutter');
+            if (!shutter) {
+                window.location.href = url;
+                return;
+            }
+            gsap.fromTo(shutter, 
+                { translateY: '100%' }, 
+                { 
+                    translateY: '0%', 
+                    duration: 0.5, 
+                    ease: "power2.inOut",
+                    onComplete: () => { window.location.href = url; }
+                }
+            );
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Remove shutter overlay on load
+            const shutter = document.getElementById('page-transition-shutter');
+            if (shutter) {
+                gsap.fromTo(shutter, { translateY: '0%' }, { translateY: '-100%', duration: 0.5, ease: "power2.inOut", delay: 0.1 });
+            }
+            calculateROI();
+        });
+
+        // ------------------ ROI ENGINE CALCULATIONS ------------------
+        function calculateROI() {
+            const spend = parseInt(document.getElementById('spend-slider').value);
+            const conv = parseFloat(document.getElementById('conv-slider').value);
+
+            // Update labels
+            document.getElementById('spend-label').textContent = `$${spend}`;
+            document.getElementById('conv-label').textContent = `${conv.toFixed(1)}%`;
+
+            // Calculate metrics
+            // Assumptions: CPC = $1.50
+            const leads = Math.round(spend / 1.5);
+            const students = Math.round(leads * (conv / 100));
+            // Lifetime value per student = $800
+            const revenue = students * 800;
+
+            // Animate output changes using GSAP
+            gsap.to('#out-leads', {
+                textContent: leads,
+                duration: 0.4,
+                snap: { textContent: 1 }
+            });
+
+            gsap.to('#out-students', {
+                textContent: students,
+                duration: 0.4,
+                snap: { textContent: 1 }
+            });
+
+            gsap.to('#out-revenue', {
+                textContent: revenue,
+                duration: 0.4,
+                snap: { textContent: 50 },
+                onUpdate: function() {
+                    const el = document.getElementById('out-revenue');
+                    el.textContent = `$${parseInt(el.textContent).toLocaleString()}`;
+                }
+            });
+
+            // Adjust marketing funnel bars and labels dynamically
+            const stage2Percent = Math.min(95, Math.max(15, (conv * 8)));
+            const stage3Percent = Math.min(85, Math.max(10, (conv * 4.5)));
+            
+            gsap.to('#bar-stage-2', { width: `${stage2Percent}%`, duration: 0.5 });
+            gsap.to('#bar-stage-3', { width: `${stage3Percent}%`, duration: 0.5 });
+
+            const visitorCount = Math.round(leads * 12);
+            document.getElementById('stat-stage-2').innerText = `8.0% (${visitorCount.toLocaleString()} visitors)`;
+            document.getElementById('stat-stage-3').innerText = `${conv.toFixed(1)}% (${leads.toLocaleString()} inquiries)`;
+
+            // ROI index multiplier
+            const roiMult = spend > 0 ? (revenue / spend) : 0;
+            document.getElementById('total-val-badge').innerText = `ROI Index: ${roiMult.toFixed(1)}x`;
+        }
+    </script>
+</body>
+</html>
